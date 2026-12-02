@@ -1,4 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://palmettoandpearl.com/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://palmettoandpearl.com/</loc>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/ChatGPT%20Image%20Nov%2015%2C%202026%2C%2012_49_29%20PM.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/ChatGPT%20Image%20Nov%2015%2C%202026%2C%2012_49_54%20PM.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/ChatGPT%20Image%20Nov%2015%2C%202026%2C%2012_49_41%20PM.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/ChatGPT%20Image%20Nov%2015%2C%202026%2C%2012_49_47%20PM.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/ChatGPT%20Image%20Nov%2015%2C%202026%2C%2012_49_38%20PM.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/pearl-guest-house-bedroom.png</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/pearl-guest-house-living-room.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/pearl-guest-house-full-kitchen.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/pearl-guest-house-kitchen-dining.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/pearl-guest-house-breakfast-counter.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/pearl-guest-house-kitchen-sink.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/pearl-guest-house-reading-chair.png</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/pearl-guest-house-bathroom.png</image:loc></image:image>
+  </url>
 </urlset>
