@@ -1,0 +1,51 @@
+/* Palmetto & Pearl — restrained editorial motion. Content is visible by default. */
+@keyframes pp-arrive {
+  from { opacity: .32; transform: translate3d(0, 15px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes pp-hero-copy {
+  from { transform: translate3d(0, 9px, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes pp-hero-drift {
+  from { transform: scale(1.045); }
+  to { transform: translate3d(0, 20px, 0) scale(1.09); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pp-reveal-active {
+    animation: pp-arrive 580ms cubic-bezier(.22,.75,.24,1) both;
+    animation-delay: var(--pp-reveal-delay, 0ms);
+  }
+  .pp-reveal-active:focus-within { animation: none; }
+  #home .hero .copy { animation: pp-hero-copy 650ms cubic-bezier(.22,.75,.24,1); }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 901px) and (pointer: fine) {
+    #home .hero { overflow: hidden; }
+    #home .heroImage {
+      animation: pp-hero-drift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 520px;
+      transform-origin: center;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .galleryCard .propertyMosaic img,
+  .homeHighlights .galleryCard > img,
+  .experienceCard > img,
+  .photoLink > img,
+  .destinationCard > img {
+    transition: transform 450ms cubic-bezier(.22,.75,.24,1);
+  }
+  .galleryCard .propertyMosaic:hover img,
+  .homeHighlights .galleryCard:hover > img,
+  .experienceCard:hover > img,
+  .photoLink:hover > img,
+  .destinationCard:hover > img { transform: scale(1.025); }
+  .btn { transition: background-color 180ms ease, box-shadow 180ms ease; }
+  .btn:hover { box-shadow: 0 4px 12px #173d3420; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-reveal-active, #home .hero .copy, #home .heroImage { animation: none !important; transform: none !important; opacity: 1 !important; }
+}
