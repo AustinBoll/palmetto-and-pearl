@@ -1,6 +1,6 @@
 /* Palmetto & Pearl — restrained editorial motion. Content is visible by default. */
 @keyframes pp-arrive {
-  from { opacity: .32; transform: translate3d(0, 15px, 0); }
+  from { opacity: 1; transform: translate3d(0, 7px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes pp-hero-copy {
@@ -11,10 +11,10 @@
   from { transform: scale(1.045); }
   to { transform: translate3d(0, 20px, 0) scale(1.09); }
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 901px) and (hover: hover) and (pointer: fine) {
   .pp-reveal-active {
-    animation: pp-arrive 580ms cubic-bezier(.22,.75,.24,1) both;
-    animation-delay: var(--pp-reveal-delay, 0ms);
+    animation: pp-arrive 360ms cubic-bezier(.22,.75,.24,1) both;
+    animation-delay: 0ms;
   }
   .pp-reveal-active:focus-within { animation: none; }
   #home .hero .copy { animation: pp-hero-copy 650ms cubic-bezier(.22,.75,.24,1); }
@@ -48,4 +48,10 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .pp-reveal-active, #home .hero .copy, #home .heroImage { animation: none !important; transform: none !important; opacity: 1 !important; }
+}
+
+/* Touch screens scroll without entrance animations or flicker. */
+@media (max-width: 900px), (hover: none), (pointer: coarse) {
+  .pp-reveal-active, #home .hero .copy, #home .heroImage { animation: none !important; transform: none !important; opacity: 1 !important; }
+  .experienceCard > img, .photoLink > img, .destinationCard > img { transition: none !important; transform: none !important; }
 }

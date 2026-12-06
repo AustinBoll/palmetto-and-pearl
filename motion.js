@@ -3,7 +3,8 @@
   'use strict';
   if (!('IntersectionObserver' in window) || !window.matchMedia) return;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (motion.matches) return;
+  const desktop = window.matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)');
+  if (motion.matches || !desktop.matches) return;
   const selectors = [
     'main .galleryCard', 'main .experienceCard', 'main .photoLink',
     'main .destinationCard', 'main .upgradeCard', 'main .travelGuideCard',
@@ -19,14 +20,10 @@
       if (!entry.isIntersecting) return;
       const el = entry.target;
       observer.unobserve(el);
-      if (motion.matches || el.contains(document.activeElement)) return;
+      if (motion.matches || !desktop.matches || el.contains(document.activeElement)) return;
       // Once per element; avoid revealing an element that is already far into view.
       if (entry.boundingClientRect.bottom < 0 ||
           entry.boundingClientRect.top < -60) return;
-      const siblings = Array.from(el.parentElement.children).filter(sibling =>
-        sibling.matches(selectors));
-      const index = Math.max(0, siblings.indexOf(el));
-      el.style.setProperty('--pp-reveal-delay', (Math.min(index % 4, 3) * 45) + 'ms');
       el.classList.add('pp-reveal-active');
       active.add(el);
       const clean = () => {
@@ -44,7 +41,7 @@
     if (el.getBoundingClientRect().top >= window.innerHeight - 8) observer.observe(el);
   });
   const disable = event => {
-    if (!event.matches) return;
+    if (!motion.matches && desktop.matches) return;
     observer.disconnect();
     active.forEach(el => {
       el.classList.remove('pp-reveal-active');
@@ -54,4 +51,6 @@
   };
   if (motion.addEventListener) motion.addEventListener('change', disable);
   else if (motion.addListener) motion.addListener(disable);
+  if (desktop.addEventListener) desktop.addEventListener('change', disable);
+  else if (desktop.addListener) desktop.addListener(disable);
 })();
