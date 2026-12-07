@@ -14,13 +14,38 @@
     <image:image><image:loc>https://palmettoandpearl.com/assets/pearl-guest-house-breakfast-counter.jpeg</image:loc></image:image>
     <image:image><image:loc>https://palmettoandpearl.com/assets/pearl-guest-house-kitchen-sink.jpeg</image:loc></image:image>
     <image:image><image:loc>https://palmettoandpearl.com/assets/pearl-guest-house-reading-chair.png</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-courtyard-fire-pit-at-night.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-main-house-heritage-bedroom.png</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-main-house-nautical-bedroom.png</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-main-house-nautical-bedroom-alternate.png</image:loc></image:image>
   </url>
   <url><loc>https://palmettoandpearl.com/historic-st-augustine/</loc></url>
   <url><loc>https://palmettoandpearl.com/family-vacations-st-augustine/</loc></url>
   <url><loc>https://palmettoandpearl.com/st-augustine-holiday-events/</loc></url>
   <url><loc>https://palmettoandpearl.com/st-augustine-wedding-accommodations/</loc></url>
-  <url><loc>https://palmettoandpearl.com/stay/</loc></url>
-  <url><loc>https://palmettoandpearl.com/experiences/</loc></url>
+  <url>
+    <loc>https://palmettoandpearl.com/stay/</loc>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/ChatGPT%20Image%20Nov%2015%2C%202026%2C%2012_49_29%20PM.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/ChatGPT%20Image%20Nov%2015%2C%202026%2C%2012_49_54%20PM.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/ChatGPT%20Image%20Nov%2015%2C%202026%2C%2012_49_41%20PM.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/ChatGPT%20Image%20Nov%2015%2C%202026%2C%2012_49_47%20PM.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/ChatGPT%20Image%20Nov%2015%2C%202026%2C%2012_49_38%20PM.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/pearl-guest-house-bedroom.png</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/pearl-guest-house-living-room.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/pearl-guest-house-full-kitchen.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/pearl-guest-house-kitchen-dining.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/pearl-guest-house-breakfast-counter.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/pearl-guest-house-kitchen-sink.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/pearl-guest-house-reading-chair.png</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-courtyard-fire-pit-at-night.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-main-house-heritage-bedroom.png</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-main-house-nautical-bedroom.png</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-main-house-nautical-bedroom-alternate.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://palmettoandpearl.com/experiences/</loc>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-courtyard-fire-pit-at-night.jpg</image:loc></image:image>
+  </url>
   <url><loc>https://palmettoandpearl.com/explore/</loc></url>
   <url><loc>https://palmettoandpearl.com/upgrades/</loc></url>
   <url><loc>https://palmettoandpearl.com/faq/</loc></url>
