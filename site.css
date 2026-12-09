@@ -68,3 +68,20 @@ html{scroll-padding-top:96px}.kicker{color:#8b6e37}.green .kicker{color:#e0c48b}
 .pageBody #stays .photoResetCards{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.pageBody #stays .photoResetCards .galleryCard{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:25px}.photoResetCards .galleryCopy{padding:0}.photoResetCards .galleryCopy h3{font-size:27px}.resetAmenities{max-width:900px;margin:auto}.resetAmenities .amenities{grid-template-columns:repeat(4,minmax(0,1fr))}.bookingVisualCopy{padding:30px}
 @media(max-width:900px){.pageBody #stays .photoResetCards{grid-template-columns:1fr}.resetAmenities .amenities{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){#home .heroImage{position:absolute;inset:0;background-size:auto,280px auto}#home .hero .copy{padding:38px 0 43px}.homeHighlights .photoResetCards .galleryCard,.pageBody #stays .photoResetCards .galleryCard{padding:22px}.bookingVisualCopy{padding:23px}}
+
+/* Final approved property photography */
+#home .hero{min-height:clamp(510px,72vh,790px)}
+#home .heroImage{background:linear-gradient(90deg,rgba(9,28,23,.88),rgba(9,28,23,.57) 48%,rgba(9,28,23,.09)),url('/assets/05-fire-pit-at-night.webp') center 56%/cover no-repeat;opacity:1}
+#home .hero .copy{padding:clamp(65px,9vw,120px) 0}
+.homeHighlights .approvedHomeCards .galleryCard{padding:0 0 22px;overflow:hidden;min-width:0}
+.homeHighlights .approvedHomeCards .galleryCard>img{height:245px;object-fit:cover;display:block;width:100%;margin-bottom:20px}
+.homeHighlights .approvedHomeCards .galleryCard>h3,.homeHighlights .approvedHomeCards .galleryCard>.meta,.homeHighlights .approvedHomeCards .galleryCard>p,.homeHighlights .approvedHomeCards .galleryCard>.textLink{margin-left:20px;margin-right:20px}
+.pageBody #stays .approvedStayCards{grid-template-columns:1fr;gap:20px}
+.pageBody #stays .approvedStayCards .galleryCard{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center;min-width:0;padding:20px}
+.approvedMosaic{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;width:100%;height:clamp(240px,32vw,385px);overflow:hidden;border-radius:12px;min-width:0}
+.approvedMosaic img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;border-radius:8px}
+.approvedMosaic img:first-child{grid-row:span 2}
+.approvedStayCards .galleryCopy{padding:8px;min-width:0}
+.approvedStayCards .galleryCopy .btn{margin-top:12px;max-width:100%;white-space:normal}
+@media(max-width:900px){.pageBody #stays .approvedStayCards .galleryCard{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px}.approvedMosaic{height:clamp(210px,55vw,340px)}.approvedStayCards .galleryCopy{padding:8px 2px 2px}}
+@media(max-width:760px){#home .hero{min-height:0}#home .heroImage{position:relative;inset:auto;z-index:0;height:clamp(240px,69vw,420px);background:url('/assets/05-fire-pit-at-night.webp') center 58%/cover no-repeat}#home .hero .copy{padding:32px 0 38px}.homeHighlights .approvedHomeCards .galleryCard>img{height:clamp(210px,64vw,310px)}.approvedMosaic img{object-position:center}.bookingVisual>img{height:clamp(200px,50vw,320px)}}
