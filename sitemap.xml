@@ -6,6 +6,7 @@
     <image:image><image:loc>https://palmettoandpearl.com/assets/07-main-house-exterior.jpeg</image:loc></image:image>
     <image:image><image:loc>https://palmettoandpearl.com/assets/01-putting-green-wide.webp</image:loc></image:image>
     <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-and-pearl-st-augustine-game-room-pool-table-and-leather-sofa-Main.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/01-living-room-wide.webp</image:loc></image:image>
   </url>
   <url><loc>https://palmettoandpearl.com/historic-st-augustine/</loc></url>
   <url><loc>https://palmettoandpearl.com/family-vacations-st-augustine/</loc></url>
@@ -17,11 +18,22 @@
     <image:image><image:loc>https://palmettoandpearl.com/assets/01-heritage-bedroom.png</image:loc></image:image>
     <image:image><image:loc>https://palmettoandpearl.com/assets/02-nautical-bedroom.png</image:loc></image:image>
     <image:image><image:loc>https://palmettoandpearl.com/assets/03-nautical-bedroom-alternate.png</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/01-living-room-wide.webp</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-and-pearl-st-augustine-pearl-bedroom.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-and-pearl-st-augustine-pearl-kitchen-dining.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/02-living-room-alternate.webp</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-and-pearl-st-augustine-pearl-kitchen-breakfast-nook.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/03-television-and-console.webp</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-and-pearl-st-augustine-pearl-coffee-station.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-and-pearl-st-augustine-pearl-bathroom.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-and-pearl-st-augustine-pearl-shower-toiletries.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-and-pearl-st-augustine-pearl-bedroom-mirror-detail.jpg</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-and-pearl-st-augustine-pearl-welcome-sign.jpg</image:loc></image:image>
     <image:image><image:loc>https://palmettoandpearl.com/assets/05-fire-pit-at-night.webp</image:loc></image:image>
     <image:image><image:loc>https://palmettoandpearl.com/assets/01-putting-green-wide.webp</image:loc></image:image>
-    <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-and-pearl-st-augustine-courtyard-outdoor-dining-table.jpg</image:loc></image:image>
     <image:image><image:loc>https://palmettoandpearl.com/assets/02-putting-green-flag.webp</image:loc></image:image>
     <image:image><image:loc>https://palmettoandpearl.com/assets/03-putting-green-golfer-detail.webp</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-and-pearl-st-augustine-courtyard-outdoor-dining-table.jpg</image:loc></image:image>
     <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-and-pearl-st-augustine-game-room-pool-table-and-leather-sofa-Main.jpg</image:loc></image:image>
     <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-and-pearl-st-augustine-game-room4.png</image:loc></image:image>
     <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-and-pearl-st-augustine-game-room-foosball-table.jpg</image:loc></image:image>
@@ -35,14 +47,6 @@
     <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-and-pearl-st-augustine-game-room-popcorn-and-ice-bucket.jpg</image:loc></image:image>
     <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-and-pearl-st-augustine-game-room-yard-dice-and-billiards-accessories.jpg</image:loc></image:image>
     <image:image><image:loc>https://palmettoandpearl.com/assets/04-game-room-sign.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://palmettoandpearl.com/experiences/</loc>
-    <image:image><image:loc>https://palmettoandpearl.com/assets/05-fire-pit-at-night.webp</image:loc></image:image>
-    <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-and-pearl-st-augustine-game-room-pool-table-and-leather-sofa-Main.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://palmettoandpearl.com/explore/</loc>
     <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-and-pearl-palencia-community-mini-golf-and-playground-aerial.jpg</image:loc></image:image>
     <image:image><image:loc>https://palmettoandpearl.com/assets/Palencia-community-pirate-ship-playground.jpg</image:loc></image:image>
     <image:image><image:loc>https://palmettoandpearl.com/assets/Ensenada%20Park-community-shaded-playground-and-swings.jpg</image:loc></image:image>
@@ -53,6 +57,12 @@
     <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-and-pearl-palencia-community-mini-golf-and-playground-aerial3.jpg</image:loc></image:image>
     <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-and-pearl-palencia-community-mini-golf-and-playground-aerial4.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://palmettoandpearl.com/experiences/</loc>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/05-fire-pit-at-night.webp</image:loc></image:image>
+    <image:image><image:loc>https://palmettoandpearl.com/assets/palmetto-and-pearl-st-augustine-game-room-pool-table-and-leather-sofa-Main.jpg</image:loc></image:image>
+  </url>
+  <url><loc>https://palmettoandpearl.com/explore/</loc></url>
   <url><loc>https://palmettoandpearl.com/upgrades/</loc></url>
   <url><loc>https://palmettoandpearl.com/faq/</loc></url>
   <url><loc>https://palmettoandpearl.com/book/</loc></url>
