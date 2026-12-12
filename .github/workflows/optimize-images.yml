@@ -10,6 +10,7 @@ on:
       - '.github/workflows/optimize-images.yml'
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: optimize-website-photos
   cancel-in-progress: false
@@ -39,3 +40,10 @@ jobs:
           fi
           git commit -m 'Generate responsive WebP photos and update image delivery'
           git push origin HEAD:main
+      - name: Request Pages rebuild for branch-based publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" = legacy ]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
