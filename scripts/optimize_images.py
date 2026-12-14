@@ -39,7 +39,10 @@ for url in sorted(paths):
     raw = src.read_bytes()
     digest = hashlib.sha256(raw + VERSION.encode()).hexdigest()[:12]
     with Image.open(io.BytesIO(raw)) as opened:
-        if getattr(opened, "is_animated", False):
+        if opened.format == "MPO":
+            # Use the primary still from multi-picture JPEGs (for example, HDR photos).
+            opened.seek(0)
+        elif getattr(opened, "is_animated", False):
             continue
         im = ImageOps.exif_transpose(opened)
         icc = im.info.get("icc_profile")
