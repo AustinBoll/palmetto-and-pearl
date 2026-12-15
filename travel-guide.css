@@ -3,3 +3,15 @@
 .ppNav .wrap.navin{width:min(1180px,92vw);height:78px;padding:0;display:flex;align-items:center;justify-content:space-between;gap:15px}.ppNav .brand{white-space:nowrap;font:clamp(16px,2vw,25px) Georgia,serif;letter-spacing:.06em}.ppNav .links{display:flex;gap:15px;font-size:13px}.ppNav .links a{text-decoration:none}.ppNav .navActions{display:flex;align-items:center;gap:10px;flex-shrink:0}.ppNav .mobileMenu{display:none}.ppNav .navBook{font-size:13px;padding:13px 18px}.ppFooter .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}.ppFooter .brand{font:23px Georgia,serif;letter-spacing:.06em;text-decoration:none}.ppFooter .note{color:#dce5df;font-size:13px}.ppFooter .footerLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;font-size:13px}.ppFooter .footerLinks a{text-decoration:none}.ppFooter .footerLinks a:hover{text-decoration:underline}@media(max-width:1050px){.ppNav .links{display:none}.ppNav .mobileMenu{display:block;position:relative}.ppNav .mobileMenu summary{display:grid;place-items:center;width:42px;height:42px;border:1px solid #d9cfbd;border-radius:50%;cursor:pointer;list-style:none}.ppNav .mobileMenu summary::-webkit-details-marker{display:none}.ppNav .mobileMenu nav{position:absolute;right:0;top:52px;width:min(300px,88vw);max-height:calc(100dvh - 88px);overflow-y:auto;padding:8px;background:var(--pearl);border:1px solid #e1d8c7;border-radius:13px;box-shadow:0 14px 35px #173d3426}.ppNav .mobileMenu nav a{display:block;padding:12px 14px;text-decoration:none;font-size:15px}.ppNav .mobileMenu nav a:hover{background:var(--cream)}}@media(max-width:760px){.ppNav .wrap.navin{height:66px;gap:8px}.ppNav .brand{font-size:clamp(13px,3.9vw,19px);letter-spacing:.045em}.ppNav .navActions{gap:7px}.ppNav .navBook{font-size:12px;padding:11px 10px}.ppNav .mobileMenu summary{width:40px;height:40px}}@media(max-width:360px){.ppNav .brand{font-size:12px}.ppNav .navBook{font-size:11px;padding:10px 8px}}
 
 /* Editorial travel guides: a lighter, consistent presentation */.hero{padding:36px 0}.heroGrid{gap:32px}.hero img{height:340px}.hero .crumb{margin-bottom:15px}.mainGrid{gap:40px}.article section{margin-bottom:28px}.article p{line-height:1.68}.aside{border-top:3px solid var(--sand)}.footer{position:relative;isolation:isolate}.footer:before{content:"";position:absolute;inset:0;z-index:-1;background:url('/assets/palmetto-linework.svg') right bottom/230px auto no-repeat;opacity:.22;pointer-events:none}@media(max-width:760px){.hero{padding:22px 0 27px}.heroGrid{gap:17px}.hero img{height:210px}.hero h1{font-size:clamp(33px,8vw,44px);margin:10px 0 14px}.mainGrid{gap:24px;padding:25px 0}.article h2{font-size:26px}.article p{font-size:15px}}
+
+/* Keep the full booking label beside the wordmark and menu on narrow screens. */
+@media (max-width: 480px) {
+  .ppNav .navBook {
+    width: clamp(114px, 32vw, 126px);
+    padding: 8px 5px;
+    white-space: normal;
+    text-align: center;
+    text-wrap: balance;
+    line-height: 1.25;
+  }
+}
