@@ -1,0 +1,14 @@
+/* Palmetto & Pearl • OwnerRez Booking/Inquiry widget
+   Paste this stylesheet into the widget's CSS field under Settings > Widgets.
+   The booking form runs on OwnerRez, outside the scope of site.css. */
+body, .booknow-quote .alert-info { color: #173d34; font-family: Arial, sans-serif; }
+.booknow-quote .alert-info { background: #f7f2e8; border-color: #c7a66b; }
+.booknow-quote .text-muted { color: #58645b; }
+button.btn[name="actionType"] { min-height: 44px; border-radius: 24px; font-weight: 700; text-shadow: none; }
+button.btn[value="Book"] { background: #173d34; border-color: #173d34; color: #fffdf8; }
+button.btn[value="Inquire"] { background: #fffdf8; border-color: #c7a66b; color: #173d34; }
+button.btn[name="actionType"]:focus-visible { outline: 3px solid #c7a66b; outline-offset: 2px; }
+@media (max-width: 420px) {
+  .size-holder .selector-container, .date-holder .col-tinyphone { width: 100%; }
+  .form-control { font-size: 16px; min-height: 44px; }
+}
