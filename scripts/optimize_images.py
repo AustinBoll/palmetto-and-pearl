@@ -94,7 +94,14 @@ def pick(url, width):
     return next((u for w, u in entries if w >= width), entries[-1][1] if entries else url)
 
 def responsive(match, sizes):
-    tag = GENERATED.sub("", match.group(0))
+    # Retain layout-specific sizes set in the HTML when regenerating srcsets.
+    original = match.group(0)
+    generated = GENERATED.search(original)
+    if generated:
+        existing_sizes = re.search(r'\bsizes="([^"]*)"', generated.group(0))
+        if existing_sizes:
+            sizes = existing_sizes.group(1)
+    tag = GENERATED.sub("", original)
     src_match = SRC.search(tag)
     if not src_match or re.search(r"\bsrcset\s*=", tag, re.I):
         return tag
@@ -117,7 +124,7 @@ def image_tags(s):
         def one(im):
             nonlocal n
             n += 1
-            sizes = "(max-width: 900px) 55vw, 360px" if n == 1 else "(max-width: 900px) 44vw, 290px"
+            sizes = "(max-width: 900px) calc(51vw - 24px), (max-width: 1283px) calc(31vw - 25px), 370px" if n == 1 else "(max-width: 900px) calc(41vw - 20px), (max-width: 1283px) calc(25vw - 22px), 295px"
             return responsive(im, sizes)
         return m.group(1) + IMG.sub(one, m.group(2)) + m.group(3)
     s = mosaic.sub(mosaic_block, s)
@@ -141,15 +148,19 @@ for path, s in page_text.items():
         updated = updated.replace(marker, f'<script src="/assets/optimized/manifest.js?v={version}"></script>' + marker, 1)
     if path == ROOT / "index.html":
         updated = re.sub(r"<!-- pp-hero-optimization:start -->.*?<!-- pp-hero-optimization:end -->", "", updated, flags=re.S)
-        mobile, desktop, large = (pick(HERO, x) for x in (1200, 1920, 2560))
+        small, mobile, desktop, large = (pick(HERO, x) for x in (800, 1200, 1920, 2560))
+        compact = "(max-width: 480px) and (max-resolution: 2dppx)"
+        mobile_hd = "(max-width: 480px) and (resolution > 2dppx), (480px < width <= 760px)"
         hero = (
             '<!-- pp-hero-optimization:start -->'
-            f'<link rel="preload" as="image" href="{mobile}" media="(max-width: 760px)" fetchpriority="high">'
+            f'<link rel="preload" as="image" href="{small}" media="{compact}" fetchpriority="high">'
+            f'<link rel="preload" as="image" href="{mobile}" media="{mobile_hd}" fetchpriority="high">'
             f'<link rel="preload" as="image" href="{desktop}" media="(760px < width <= 1600px)" fetchpriority="high">'
             f'<link rel="preload" as="image" href="{large}" media="(width > 1600px)" fetchpriority="high">'
             '<style>'
             f'#home .heroImage{{background-image:linear-gradient(90deg,rgba(9,28,23,.88),rgba(9,28,23,.57) 48%,rgba(9,28,23,.09)),url("{desktop}")}}'
             f'@media(max-width:760px){{#home .heroImage{{background-image:url("{mobile}")}}}}'
+            f'@media {compact}{{#home .heroImage{{background-image:url("{small}")}}}}'
             f'@media(min-width:1601px){{#home .heroImage{{background-image:linear-gradient(90deg,rgba(9,28,23,.88),rgba(9,28,23,.57) 48%,rgba(9,28,23,.09)),url("{large}")}}}}'
             '</style><!-- pp-hero-optimization:end -->'
         )
