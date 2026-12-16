@@ -94,14 +94,7 @@ def pick(url, width):
     return next((u for w, u in entries if w >= width), entries[-1][1] if entries else url)
 
 def responsive(match, sizes):
-    # Retain layout-specific sizes set in the HTML when regenerating srcsets.
-    original = match.group(0)
-    generated = GENERATED.search(original)
-    if generated:
-        existing_sizes = re.search(r'\bsizes="([^"]*)"', generated.group(0))
-        if existing_sizes:
-            sizes = existing_sizes.group(1)
-    tag = GENERATED.sub("", original)
+    tag = GENERATED.sub("", match.group(0))
     src_match = SRC.search(tag)
     if not src_match or re.search(r"\bsrcset\s*=", tag, re.I):
         return tag
@@ -115,29 +108,49 @@ def responsive(match, sizes):
     at = tag.rfind("/>") if tag.endswith("/>") else len(tag) - 1
     return tag[:at] + attr + tag[at:]
 
-def image_tags(s):
-    # The masonry cards have two columns; the other content images use conservative
-    # widths so high-density screens still receive enough pixels.
-    mosaic = re.compile(r'(<div class="approvedMosaic">)(.*?)(</div>)', re.S)
-    def mosaic_block(m):
-        n = 0
-        def one(im):
-            nonlocal n
-            n += 1
-            sizes = "(max-width: 900px) calc(51vw - 24px), (max-width: 1283px) calc(31vw - 25px), 370px" if n == 1 else "(max-width: 900px) calc(41vw - 20px), (max-width: 1283px) calc(25vw - 22px), 295px"
-            return responsive(im, sizes)
-        return m.group(1) + IMG.sub(one, m.group(2)) + m.group(3)
-    s = mosaic.sub(mosaic_block, s)
-    def other(im):
-        if 'data-pp-responsive="1"' in im.group(0):
-            # Generated tags within mosaics already have the right sizing.
-            if re.search(r'sizes="\(max-width: 900px\) (55|44)vw', im.group(0)):
-                return im.group(0)
-        return responsive(im, "(max-width: 760px) 100vw, (max-width: 1200px) 75vw, 1000px")
-    return IMG.sub(other, s)
+def image_tags(s, path):
+    # Match actual CSS layout widths, not the entire viewport for small cards.
+    page = path.relative_to(ROOT).as_posix()
+    count = 0
+    default = "(max-width: 760px) 100vw, (max-width: 1200px) 75vw, 1000px"
+    def one(im):
+        nonlocal count
+        tag = im.group(0)
+        source = SRC.search(tag)
+        if not source or html.unescape(source.group(2)) not in manifest:
+            return responsive(im, default)
+        i = count
+        count += 1
+        sizes = default
+        if page == "index.html":
+            if i < 3:
+                sizes = "(max-width: 900px) 92vw, (max-width: 1283px) 30vw, 382px"
+            elif i < 7:
+                sizes = "(max-width: 370px) 92vw, (max-width: 1050px) 45vw, (max-width: 1283px) 22vw, 285px"
+            else:
+                sizes = "(max-width: 900px) 92vw, (max-width: 1283px) 44vw, 565px"
+        elif page == "stay/index.html":
+            sizes = "(max-width: 900px) calc(51vw - 24px), (max-width: 1283px) calc(31vw - 25px), 370px" if i % 3 == 0 else "(max-width: 900px) calc(41vw - 20px), (max-width: 1283px) calc(25vw - 22px), 295px"
+        elif page == "experiences/index.html":
+            sizes = "(max-width: 760px) 92vw, (max-width: 1283px) calc(46vw - 12px), 578px"
+        elif page == "explore/index.html":
+            if i == 0:
+                sizes = "(max-width: 900px) 92vw, (max-width: 1283px) calc(46vw - 25px), 565px"
+            elif i in (1, 4):
+                sizes = "(max-width: 900px) 92vw, (max-width: 1283px) 46vw, 590px"
+            elif i < 5:
+                sizes = "(max-width: 900px) 45vw, (max-width: 1283px) 23vw, 295px"
+            elif i == 5:
+                sizes = "(max-width: 900px) 92vw, (max-width: 1283px) 37vw, 465px"
+            else:
+                sizes = "(max-width: 900px) 92vw, (max-width: 1283px) 28vw, 345px"
+        elif page == "book/index.html":
+            sizes = "(max-width: 900px) 92vw, (max-width: 1283px) 36vw, 460px"
+        return responsive(im, sizes)
+    return IMG.sub(one, s)
 
 for path, s in page_text.items():
-    updated = image_tags(s)
+    updated = image_tags(s, path)
     if path == ROOT / "stay" / "index.html":
         # Load the tiny mapping before the existing inline gallery controller.
         updated = re.sub(r'<script src="/assets/optimized/manifest\.js\?v=[^"]+"></script>', "", updated)
