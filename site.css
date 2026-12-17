@@ -223,3 +223,13 @@ html{scroll-padding-top:96px}.kicker{color:#8b6e37}.green .kicker{color:#e0c48b}
     line-height: 1.25;
   }
 }
+
+/* Desktop lightbox: reserve real space for captions and thumbnails at every viewport height. */
+@media (min-width:901px) and (min-height:601px), (min-width:901px) and (pointer:fine), (min-width:901px) and (pointer:none) {
+ .galleryModal{overflow-y:auto}
+ .galleryTop,.galleryBottom{flex:0 0 auto}
+ .galleryStage{flex:1 1 0px;min-height:0;grid-template-rows:minmax(0,1fr);margin:0 auto}
+ .galleryStage #galleryImage{min-height:0;min-width:0;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+ .galleryBottom{padding-top:12px}
+ .galleryCaption{overflow-wrap:anywhere;line-height:1.4}
+}
