@@ -9,10 +9,11 @@
 .ppPromoLink:focus-visible,.ppPromoToggle:focus-visible{outline:2px solid #f2dfb5;outline-offset:-3px}
 @keyframes ppPromoScroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(0px - var(--pp-promo-step, 0px)),0,0)}}
 @media(prefers-reduced-motion:no-preference){
-  .ppPromo.isAnimated .ppPromoTrack{display:flex;width:max-content;animation:ppPromoScroll var(--pp-promo-duration, 14s) linear infinite}
+  .ppPromo.isAnimated .ppPromoTrack{display:flex;width:max-content}
+  .ppPromo.isAnimated.isReady .ppPromoTrack{animation:ppPromoScroll var(--pp-promo-duration, 14s) linear var(--pp-promo-delay, 0s) infinite}
   .ppPromo.isAnimated .ppPromoCopy{flex:none;min-width:0;width:max-content;flex-wrap:nowrap;white-space:nowrap;padding-inline:.8rem}
   .ppPromo.isAnimated .ppPromoCopy::after{content:"✦";color:#c7a66b;margin-left:.7rem}
   .ppPromo.isAnimated .ppPromoRepeat{display:flex}
-  .ppPromo.isPaused .ppPromoTrack,.ppPromoLink:focus-visible .ppPromoTrack{animation-play-state:paused}
+  .ppPromo.isPaused.isReady .ppPromoTrack{animation-play-state:paused}
 }
 @media(prefers-reduced-motion:reduce){.ppPromoToggle{display:none!important}}
