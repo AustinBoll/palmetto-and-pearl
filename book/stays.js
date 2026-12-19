@@ -1,4 +1,13 @@
 (() => {
+  // OwnerRez requires an adult count for its live quote. Populate a default
+  // before its deferred widget loader runs, while preserving explicit links.
+  const bookingUrl = new URL(window.location.href);
+  if (!bookingUrl.searchParams.get('or_adults')) {
+    bookingUrl.searchParams.set('or_adults', '2');
+    try {
+      history.replaceState(history.state, '', bookingUrl.pathname + bookingUrl.search + bookingUrl.hash);
+    } catch {}
+  }
   const options = document.querySelector('.stayOptions');
   const loader = document.querySelector('script[src="https://app.ownerrez.com/widget.js"]');
   const calendarStay = document.getElementById('calendarStay');
@@ -45,6 +54,12 @@
 
       const url = new URL(link.href);
       url.searchParams.set('propertyKey', propertyId);
+      if (widget.dataset.widgetType === 'Booking/Inquiry') {
+        for (const name of ['or_adults', 'or_children', 'or_arrival', 'or_departure', 'or_pets', 'or_code', 'or_listingsite']) {
+          const value = bookingUrl.searchParams.get(name);
+          if (value !== null) url.searchParams.set(name, value);
+        }
+      }
       link.href = url.href;
       if (scriptFailed) return;
 

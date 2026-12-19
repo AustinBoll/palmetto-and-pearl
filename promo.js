@@ -9,7 +9,7 @@
   const toggle = bar.querySelector('.ppPromoToggle');
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const key = 'ppPromoClockV2';
-  const version = '4';
+  const version = '5';
   const versionParam = '_ppv';
   const routePaths = new Set(['/', '/stay/', '/experiences/', '/explore/', '/upgrades/', '/faq/', '/book/', '/historic-st-augustine/', '/family-vacations-st-augustine/', '/st-augustine-holiday-events/', '/st-augustine-wedding-accommodations/', '/cancellation-policy/', '/rental-agreement/']);
   // Version internal page navigation to bypass recently cached HTML. The
